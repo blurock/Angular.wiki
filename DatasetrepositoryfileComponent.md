@@ -9,6 +9,9 @@ Through the `FileSourceFormat` field, the catalogtypes array in `Interfaceconsta
 2. `DatasetCollectionObjectType`
 3. `FileSourceFormat`
 
+For `FileSourceFormat` in the field the label from the catalogtypes (from [InterfaceconstantsService](InterfaceconstantsService) )is displayed. The format is stored in a class value 'fileformat'. 
+In 'setData' the routine this.interfaceconstants.getCatalogTypeForLabel(formatlabel) is used to retrieve the format to put in the catalog (`catalogtype.format`). In 'getData' the stored 'fileformat' is used.
+
 
 
 
