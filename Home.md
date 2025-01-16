@@ -2,6 +2,11 @@
 
 This Wiki is to keep track of implementation details.
 
+The top steps of reading in a data set are the following:
+1. [ManagedatasetrepositoryfilestagingComponent](ManagedatasetrepositoryfilestagingComponent) Setting up reading to the repository
+
+
+Import Classes:
 1. [DatasetSpecification](DatasetSpecification): This is how the dataset is referenced (`SpecificationForDataset` ontology object)
 2. [DatasetrepositoryfileComponent](DatasetrepositoryfileComponent) The activity info: `ActivityRepositoryInitialReadInfo`
 3. [Maintainer](Maintainer) The maintainer is considered the current user of the system, it is the UID code set by the login. The maintainer cannot be inputted by the user
