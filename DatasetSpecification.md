@@ -1,0 +1,13 @@
+#Dataset
+
+The initial form of the data is the dataset. There is a corresponding dataset object type for every database object type. A database set is made up of a set of dataset sets.
+
+## SpecificationfordatasetComponent
+Location: `app/catalogobjects/specificationfordataset`
+Ontology object: `SpecificationForDataset`
+
+
+The following routine sets the `DatasetObjectType`:
+`public setCatalogType(catalogtype: any)`
+The `DatasetObjectType` is set externally (usually through the `InterfaceconstantsService` (`app/const/interfaceconstants.service.ts`) by the enclosing class. This type holds the dataset object type.
+
