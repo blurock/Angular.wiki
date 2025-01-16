@@ -1,5 +1,7 @@
 # Maintainer
 
+The maintainer is considered the current user of the system, it is the UID code set by the login. The maintainer cannot be inputted by the user.
+
 ## Deriving the maintainer information from the system:
 
 The class to find out from the system is the `ManageuserserviceService` (location: `services/manageuserservice.service`)
