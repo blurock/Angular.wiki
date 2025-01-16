@@ -6,6 +6,9 @@ The initial form of the data is the dataset. There is a corresponding dataset ob
 Location: `app/catalogobjects/specificationfordataset`
 Ontology object: `SpecificationForDataset`
 
+The maintainer is derived from the system.
+
+The `CatalogObjectUniqueGenericLabel` is set by the user.
 
 The following routine sets the `DatasetObjectType`:
 `public setCatalogType(catalogtype: any)`
