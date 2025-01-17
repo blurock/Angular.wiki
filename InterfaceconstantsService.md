@@ -1,9 +1,9 @@
 # InterfaceconstantsService
 
-   '  	catalogtypes = [
-		{
-			label: 'Benson Rules', 
-			format: 'dataset:TherGasBensonRules',
+   'catalogtypes = [
+       {
+           label: 'Benson Rules', 
+           format: 'dataset:TherGasBensonRules',
 			catalog: 'dataset:RepositoryTherGasThermodynamicsBlock', 
 			id: 1,
 			method: 'dataset:PartitionTherGasThermodynamics',
