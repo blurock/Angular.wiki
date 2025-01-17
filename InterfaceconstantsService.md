@@ -1,6 +1,6 @@
 # InterfaceconstantsService
 `catalogtypes = [`
-```
+```json
 {
            label: 'Benson Rules', 
            format: 'dataset:TherGasBensonRules',
