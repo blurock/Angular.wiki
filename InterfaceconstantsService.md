@@ -1,6 +1,7 @@
 # InterfaceconstantsService
-'''    catalogtypes = [
-           {
+'catalogtypes = ['
+           '''json
+{
            label: 'Benson Rules', 
            format: 'dataset:TherGasBensonRules',
 			catalog: 'dataset:RepositoryTherGasThermodynamicsBlock', 
@@ -9,5 +10,4 @@
 			type: 0,
 			database: 'dataset:ThermodynamicBensonRuleDefinitionDatabase',
 			dataset: 'dataset:ThermodynamicBensonRuleDefinitionDataset'
-		},
-'''
+		}
