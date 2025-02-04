@@ -9,7 +9,8 @@ constructor(public dialog: MatDialog) {}`
 
 Typical Usage:
 
-`displayCatalogInfo(): void {
+`
+          displayCatalogInfo(): void {
 		const activity = {};
 		this.getData(activity);
 		const dialogConfig = new MatDialogConfig();
