@@ -1,3 +1,19 @@
+# As a service:
+
+Location:
+`/app/services/data/viewandlocalfilesavecatalogobject.service.ts`
+
+Typical use
+
+	`displayPersonData() {
+		const catalog: Record<string, any> = {};
+		this.person.getData(catalog);
+		this.display.openDialog(catalog,this.accountfilename,this.displayaccount);
+	}'
+
+
+# As a Dialog
+
 Location: 
 `app/dialog/viewcatalogandsavetolocalfile/viewcatalogandsavetolocalfile.component.ts`
 
