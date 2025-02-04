@@ -3,6 +3,10 @@
 Location:
 `/app/services/data/viewandlocalfilesavecatalogobject.service.ts`
 
+Set up:
+
+`constructor(private display: ViewandlocalfilesavecatalogobjectService) {}`
+
 Typical use
 
 	`displayPersonData() {
