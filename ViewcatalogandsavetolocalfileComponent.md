@@ -5,7 +5,7 @@ Typical Setup:
 
 `import { MatDialog, MatDialogConfig } from \'@angular/material/dialog\';
 
-constructor(public dialog: MatDialog) {}`
+`constructor(public dialog: MatDialog) {}`
 
 Typical Usage:
 
