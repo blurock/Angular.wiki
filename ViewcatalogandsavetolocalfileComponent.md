@@ -9,22 +9,22 @@ Typical Setup:
 
 Typical Usage:
 
-`
-          displayCatalogInfo(): void {
-		const activity = {};
-		this.getData(activity);
-		const dialogConfig = new MatDialogConfig();
 
-		dialogConfig.disableClose = false;
-		dialogConfig.autoFocus = true;
+          `displayCatalogInfo(): void {`
+		`const activity = {};`
+		`this.getData(activity);`
+		`const dialogConfig = new MatDialogConfig();`
 
-		dialogConfig.data = {
-			filename: this.filedefaultname,
-			dataimage: activity
-		};
+		`dialogConfig.disableClose = false;`
+		`dialogConfig.autoFocus = true;`
 
-		const myDialogRef = this.dialog.open(ViewcatalogandsavetolocalfileComponent, dialogConfig);
+		`dialogConfig.data = {`
+			`filename: this.filedefaultname,`
+			`dataimage: activity`
+		`};`
 
-		myDialogRef.afterClosed().subscribe(result => {
-		});
-	}`
+		`const myDialogRef = this.dialog.open(ViewcatalogandsavetolocalfileComponent, dialogConfig);`
+
+		`myDialogRef.afterClosed().subscribe(result => {`
+		`});`
+	`}`
