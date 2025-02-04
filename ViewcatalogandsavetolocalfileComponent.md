@@ -3,15 +3,13 @@ Location:
 
 Typical Setup:
 
-`
-import { MatDialog, MatDialogConfig } from \'@angular/material/dialog\';
-
+`import { MatDialog, MatDialogConfig } from \'@angular/material/dialog\';
 
 constructor(public dialog: MatDialog) {}`
 
 Typical Usage:
 
-`	displayCatalogInfo(): void {
+`displayCatalogInfo(): void {
 		const activity = {};
 		this.getData(activity);
 		const dialogConfig = new MatDialogConfig();
