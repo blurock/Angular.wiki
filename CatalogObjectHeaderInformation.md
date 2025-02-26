@@ -34,7 +34,8 @@ Typical source code representing these buttons is as follows:
 `
 In the xxx component, the constants representing the button headings are stored:
 
-   `refresh = 'Refresh Information';
+   `
+   refresh = 'Refresh Information';
    fetchinfo = 'Fetch Information';
    displayinfo = 'Display Information';
    changeinfo = 'Change Information';
@@ -46,7 +47,7 @@ In the catalog object code the `UserinterfaceconstantsService` component service
 `import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
 
 Each constant is represented a component variable:
-
+`
         refresh: string;
 	fetchinfo: string;
 	displayinfo: string;
