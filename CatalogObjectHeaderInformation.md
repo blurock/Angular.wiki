@@ -33,6 +33,7 @@ Typical source code representing these buttons is as follows:
 			<mat-divider></mat-divider>
 `
 In the xxx component, the constants representing the button headings are stored:
+
   `refresh = 'Refresh Information';
    fetchinfo = 'Fetch Information';
    displayinfo = 'Display Information';
@@ -40,9 +41,11 @@ In the xxx component, the constants representing the button headings are stored:
    saveinfo = 'Save Information';`
 
 In the catalog object code the `UserinterfaceconstantsService` component service is used to define the constants:
+
 `import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
 
 Each constant is represented a component variable:
+
        `refresh: string;
 	fetchinfo: string;
 	displayinfo: string;
