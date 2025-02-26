@@ -34,7 +34,7 @@ Typical source code representing these buttons is as follows:
 
 In the xxx component, the constants representing the button headings are stored:
 
-`refresh = 'Refresh Information';
+  `refresh = 'Refresh Information';
    fetchinfo = 'Fetch Information';
    displayinfo = 'Display Information';
    changeinfo = 'Change Information';
