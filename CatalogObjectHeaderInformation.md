@@ -25,12 +25,12 @@ Typical source code representing these buttons is as follows:
 				`<mat-grid-tile [colspan]="2" background="lightgray">`
 					`<button mat-button class="button" (click)="savePersonData()">{{saveinfo}}</button>`
 				`</mat-grid-tile>`
-
 			`</mat-grid-list>`
 			
 			`<mat-divider></mat-divider>`
 			`<div [innerHTML]="safeHtmluser"></div>`
 			`<mat-divider></mat-divider>`
+
 
 In the xxx component, the constants representing the button headings are stored:
 
