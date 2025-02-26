@@ -11,10 +11,10 @@ Typical source code representing these buttons is as follows:
 
 			`			<mat-grid-list cols="10" rowHeight="100px">
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="setUser()">{{refresh}}</button>
+					<button mat-button class="button" (click)="setData()">{{refresh}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="fetchAccountInformation()">{{fetchinfo}}</button>
+					<button mat-button class="button" (click)="fetchInformation()">{{fetchinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
 					<button mat-button class="button" (click)="displayAccountData()">{{displayinfo}}</button>
@@ -68,3 +68,34 @@ Which is initialized in the constructor:
 
 
 ## Refresh
+The refresh button uses the `setObjectData()` to grab the data from the stored original source. This could be, for example, in component variable, call to the background or even a session variable. This function gets the appropriate catalog data and this uses the standard `setData(catalog: any)` of all catalog objects.
+
+## Fetch Info
+The button calls a function, in this example the `fetchInformation()` function which uses the [FetchcatalogobjectComponent](FetchcatalogobjectComponent) component read in the data from a file. A typical code snippet could be:
+
+```
+	fetchInformation() {
+		const dialogRef = this.dialog.open(FetchcatalogobjectComponent, {
+			data: { annoinfo: anno, maintainer: '', fromdatabase: false, catalogtype: catalogtype },
+		});
+
+		dialogRef.afterClosed().subscribe(result => {
+			if (result != null) {
+				const success = result['dataset:servicesuccessful'];
+				if (success == 'true') {
+					const data = result['dataset:simpcatobj'];
+					if (catalogtype == this.persontype) {
+						this.person.setData(data);
+					} else {
+						this.useraccount.setData(data);
+					}
+				} else {
+					alert(this.readinfailed + catalogtype);
+				}
+			} else {
+				alert(this.readincanceled);
+			}
+
+		});
+	}
+```
