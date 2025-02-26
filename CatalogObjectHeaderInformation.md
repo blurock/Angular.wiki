@@ -55,13 +55,13 @@ Each constant is represented a component variable:
 `
 
 Which is initialized in the constructor:
-            `constructor(private constants: UserinterfaceconstantsService) {
+``` 	constructor(private constants: UserinterfaceconstantsService) {
 		this.refresh = this.constants.refresh;
 		this.fetchinfo = this.constants.fetchinfo;
 		this.displayinfo = this.constants.displayinfo;
 		this.changeinfo = this.constants.changeinfo;
 		this.saveinfo = this.constants.saveinfo;
-                }`
+                }```
 
 
 
