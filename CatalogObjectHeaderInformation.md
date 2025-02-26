@@ -71,7 +71,7 @@ Which is initialized in the constructor:
 The refresh button uses the `setObjectData()` to grab the data from the stored original source. This could be, for example, in component variable, call to the background or even a session variable. This function gets the appropriate catalog data and this uses the standard `setData(catalog: any)` of all catalog objects.
 
 ## Fetch Info
-The button calls a function, in this example the `fetchInformation()` function which uses the [FetchcatalogobjectComponent](FetchcatalogobjectComponent) component read in the data from a file. A typical code snippet could be:
+The button calls a function, in this example the `fetchInformation()` function which uses the [FetchcatalogobjectComponent](FetchcatalogobjectComponent) component read in the data from a file. Given that `annoinfo` is the annotation ontology information for the object and the `catalogtype` is the type of the catalog object, a typical code snippet could be:
 
 ```
 	fetchInformation() {
@@ -84,11 +84,7 @@ The button calls a function, in this example the `fetchInformation()` function w
 				const success = result['dataset:servicesuccessful'];
 				if (success == 'true') {
 					const data = result['dataset:simpcatobj'];
-					if (catalogtype == this.persontype) {
-						this.person.setData(data);
-					} else {
-						this.useraccount.setData(data);
-					}
+					this.setData(data);
 				} else {
 					alert(this.readinfailed + catalogtype);
 				}
