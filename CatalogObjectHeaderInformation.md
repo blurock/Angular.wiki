@@ -46,13 +46,13 @@ In the catalog object code the `UserinterfaceconstantsService` component service
 `import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
 
 Each constant is represented a component variable:
-`
+```
         refresh: string;
 	fetchinfo: string;
 	displayinfo: string;
 	changeinfo: string;
 	saveinfo: string;
-`
+
 
 Which is initialized in the constructor:
 ```
@@ -62,7 +62,7 @@ Which is initialized in the constructor:
 		this.displayinfo = this.constants.displayinfo;
 		this.changeinfo = this.constants.changeinfo;
 		this.saveinfo = this.constants.saveinfo;
-                }```
+                }
 
 
 
