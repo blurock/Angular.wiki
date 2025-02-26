@@ -17,10 +17,10 @@ Typical source code representing these buttons is as follows:
 					<button mat-button class="button" (click)="fetchInformation()">{{fetchinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="displayAccountData()">{{displayinfo}}</button>
+					<button mat-button class="button" (click)="displayData()">{{displayinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="displayAccountDataChanges()">{{changeinfo}}</button>
+					<button mat-button class="button" (click)="displayDataChanges()">{{changeinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
 					<button mat-button class="button" (click)="savePersonData()">{{saveinfo}}</button>
@@ -95,3 +95,50 @@ The button calls a function, in this example the `fetchInformation()` function w
 		});
 	}
 ```
+
+## Display Information
+
+The Display button calls a routine, for example, `displayData()` that uses the `ViewandlocalfilesavecatalogobjectService` display a JSON version of the interface object.
+
+The `ViewandlocalfilesavecatalogobjectService` is imported using the command:
+
+`import { ViewandlocalfilesavecatalogobjectService } from '../../services/data/viewandlocalfilesavecatalogobject.service';`
+
+The `ViewandlocalfilesavecatalogobjectService` is made available by placing it in the constructor:
+
+`private display: ViewandlocalfilesavecatalogobjectService,`
+
+A typical `displayData()` looks like the following, where `nameroot` is the generic root name of a file if the interface is used to generate file and `title` is the title that appears in the popup window:
+
+```
+	displayData() {
+		const catalog: Record<string, any> = {};
+		this.getData(catalog);
+		this.display.openDialog(catalog, this.nameroot, this.title);
+	}
+```
+
+## Change Information
+
+The Change button calls a routine, for example, `displayDataChanges()` that uses the `ViewandlocalfilesavecatalogobjectService` display a JSON version of the changes between the original catalog object and those changes through the interface.
+
+The `ViewandlocalfilesavecatalogobjectService` is imported using the command:
+
+`import { ViewandlocalfilesavecatalogobjectService } from '../../services/data/viewandlocalfilesavecatalogobject.service';`
+
+The `ViewandlocalfilesavecatalogobjectService` is made available by placing it in the constructor:
+
+`private display: ViewandlocalfilesavecatalogobjectService,`
+
+A typical `displayDataChanges()` looks like the following, where `nameroot` is the generic root name of a file if the interface is used to generate file, `title` is the title that appears in the popup window and `original` is the original catalog object before changes in the interface:
+
+```
+		displayDataChanges() {
+		const catalog: Record<string, any> = {};
+		this.getData(catalog);
+		const root = this.nameroot + "Changes";
+		const title = this.title + " Changes";
+		this.display.displayDifference(catalog, this.original, root, title);
+	}
+```
+
