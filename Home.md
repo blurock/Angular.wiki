@@ -4,6 +4,7 @@ This Wiki is to keep track of implementation details.
 
 The top steps of reading in a data set are the following:
 1. [UploadfileinformationComponent](UploadfileinformationComponent)
+2. [ViewcatalogandsavetolocalfileComponent](ViewcatalogandsavetolocalfileComponent)
 
 
 
