@@ -120,7 +120,7 @@ A typical `displayData()` looks like the following, where `nameroot` is the gene
 
 ## Change Information
 
-The Change button calls a routine, for example, `displayDataChanges()` that uses the `ViewandlocalfilesavecatalogobjectService` display a JSON version of the changes between the original catalog object and those changes through the interface.
+The Change button calls a routine, for example, `displayDataChanges()` that uses the [ViewandlocalfilesavecatalogobjectService](ViewandlocalfilesavecatalogobjectService) display a JSON version of the changes between the original catalog object and those changes through the interface.
 
 The `ViewandlocalfilesavecatalogobjectService` is imported using the command:
 
@@ -133,7 +133,7 @@ The `ViewandlocalfilesavecatalogobjectService` is made available by placing it i
 A typical `displayDataChanges()` looks like the following, where `nameroot` is the generic root name of a file if the interface is used to generate file, `title` is the title that appears in the popup window and `original` is the original catalog object before changes in the interface:
 
 ```
-		displayDataChanges() {
+	displayDataChanges() {
 		const catalog: Record<string, any> = {};
 		this.getData(catalog);
 		const root = this.nameroot + "Changes";
@@ -141,4 +141,80 @@ A typical `displayDataChanges()` looks like the following, where `nameroot` is t
 		this.display.displayDifference(catalog, this.original, root, title);
 	}
 ```
+## Save Information
+
+The Save button calls a routine, for example `saveData()`, that essentially sets up a  dialog [`SavecatalogdataobjectdialogComponent`](SavecatalogdataobjectdialogComponent) where the transaction (`CatalogModificationEvent`) is run to change the catalog object in the database and making note of the differences. 
+
+The `SavecatalogdataobjectdialogComponent` is imported with (for example):
+
+`import { SavecatalogdataobjectdialogComponent } from '../../dialog/savecatalogdataobjectdialog/savecatalogdataobjectdialog.component';
+
+To open this dialog, the `MatDialog` module is needed:
+
+`import { MatDialog } from '@angular/material/dialog';`
+
+and `MatDialog` must be made available in the constructor:
+
+`public dialog: MatDialog,`
+
+The routine `saveData()` opens the dialog and processes the result. The inputs needed are `original`, the catalog object before changes in the interface took place and `saveanno`, the annotations associated with the `dataset:ActivityCatalogObjectModification` component.
+
+```
+	saveData(): void {
+		const catalog: Record<string, any> = {};
+		this.getData(catalog);
+
+		const dialogRef = this.dialog.open(SavecatalogdataobjectdialogComponent, {
+			data: {
+				catalog: original,
+				newcatalog: catalog,
+				annotations: this.saveanno,
+				transactiontype: 'dataset:CatalogModificationEvent'
+			}
+		});
+
+
+		dialogRef.afterClosed().subscribe(result => {
+			this.safeHtmlperson = this.sanitizer.bypassSecurityTrustHtml(result[Ontologyconstants.message]);
+		});
+
+
+	}
+```
+
+
+## Summary
+
+### Imports
+
+```
+import { CommonModule } from '@angular/common';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { MatDialog } from '@angular/material/dialog';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { MatDividerModule } from '@angular/material/divider';
+
+import { ViewandlocalfilesavecatalogobjectService } from '../../services/data/viewandlocalfilesavecatalogobject.service';
+import { FetchcatalogobjectComponent } from '../../dialog/fetchcatalogobject/fetchcatalogobject.component';
+import { SavecatalogdataobjectdialogComponent } from '../../dialog/savecatalogdataobjectdialog/savecatalogdataobjectdialog.component';
+import { Ontologyconstants } from '../../const/ontologyconstants';
+import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';
+```
+
+### Constants
+
+	refresh: string;
+	fetchinfo: string;
+	displayinfo: string;
+	changeinfo: string;
+	saveinfo: string;
+
+	displayaccount = "User Account Data";
+	accountfilenameroot = "UserAccount";
+	displayperson = "User Data";
+	nameroot = "NameRoot";
+	saveanno: Record<any, unknown> = {};
+	original: Record<any, unknown> = {};
+
+
 
