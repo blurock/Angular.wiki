@@ -39,9 +39,10 @@ In the xxx component, the constants representing the button headings are stored:
    changeinfo = 'Change Information';
    saveinfo = 'Save Information';`
 
-In the catalog object code:
+In the catalog object code the `UserinterfaceconstantsService` component service is used to define the constants:
 `import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
 
+Each constant is represented a component variable:
        `refresh: string;
 	fetchinfo: string;
 	displayinfo: string;
@@ -49,6 +50,7 @@ In the catalog object code:
 	saveinfo: string;
 `
 
+Which is initialized in the constructor:
             `constructor(private constants: UserinterfaceconstantsService) {
 		this.refresh = this.constants.refresh;
 		this.fetchinfo = this.constants.fetchinfo;
