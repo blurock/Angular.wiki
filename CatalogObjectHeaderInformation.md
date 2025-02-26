@@ -51,7 +51,7 @@ Each constant is represented a component variable:
 	fetchinfo: string;
 	displayinfo: string;
 	changeinfo: string;
-	saveinfo: string;
+	saveinfo: string;```
 
 
 Which is initialized in the constructor:
