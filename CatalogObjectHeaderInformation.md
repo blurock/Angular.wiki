@@ -49,14 +49,13 @@ In the catalog object code:
 	saveinfo: string;
 `
 
-`constructor(
-		private constants: UserinterfaceconstantsService) {
+            `constructor(private constants: UserinterfaceconstantsService) {
 		this.refresh = this.constants.refresh;
 		this.fetchinfo = this.constants.fetchinfo;
 		this.displayinfo = this.constants.displayinfo;
 		this.changeinfo = this.constants.changeinfo;
 		this.saveinfo = this.constants.saveinfo;
-}`
+                }`
 
 
 
