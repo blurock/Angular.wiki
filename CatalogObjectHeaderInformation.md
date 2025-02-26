@@ -42,11 +42,12 @@ In the xxx component, the constants representing the button headings are stored:
 In the catalog object code:
 `import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
 
-`refresh: string;
+       `refresh: string;
 	fetchinfo: string;
 	displayinfo: string;
 	changeinfo: string;
-	saveinfo: string;`
+	saveinfo: string;
+`
 
 `constructor(
 		private constants: UserinterfaceconstantsService) {
