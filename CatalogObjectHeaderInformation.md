@@ -9,7 +9,7 @@ At the top of each catalog object are five buttons:
 
 Typical source code representing these buttons is as follows:
 
-			`<mat-grid-list cols="10" rowHeight="100px">
+`<mat-grid-list cols="10" rowHeight="100px">
 				<mat-grid-tile [colspan]="2" background="lightgray">
 					<button mat-button class="button" (click)="setUser()">{{refresh}}</button>
 				</mat-grid-tile>
