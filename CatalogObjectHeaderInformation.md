@@ -11,23 +11,50 @@ Typical source code representing these buttons is as follows:
 
 			`<mat-grid-list cols="10" rowHeight="100px">
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="setUser()">Refresh</button>
+					<button mat-button class="button" (click)="setUser()">{{refresh}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="fetchAccountInformation()">Fetch Info</button>
+					<button mat-button class="button" (click)="fetchAccountInformation()">{{fetchinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="displayAccountData()">Display</button>
+					<button mat-button class="button" (click)="displayAccountData()">{{displayinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="displayAccountDataChanges()">Changes</button>
+					<button mat-button class="button" (click)="displayAccountDataChanges()">{{changeinfo}}</button>
 				</mat-grid-tile>
 				<mat-grid-tile [colspan]="2" background="lightgray">
-					<button mat-button class="button" (click)="savePersonData()">{{saveuserdata}}</button>
+					<button mat-button class="button" (click)="savePersonData()">{{saveinfo}}</button>
 				</mat-grid-tile>
+
 			</mat-grid-list>
 			
 			<mat-divider></mat-divider>
 			<div [innerHTML]="safeHtmluser"></div>
 			<mat-divider></mat-divider>
 `
+In the xxx component, the constants representing the button headings are stored:
+  `refresh = 'Refresh Information';`
+  `fetchinfo = 'Fetch Information';`
+  `displayinfo = 'Display Information';`
+  `changeinfo = 'Change Information';`
+  `saveinfo = 'Save Information';`
+
+In the catalog object code:
+`import { UserinterfaceconstantsService } from '../../const/userinterfaceconstants.service';`
+`refresh: string;
+	fetchinfo: string;
+	displayinfo: string;
+	changeinfo: string;
+	saveinfo: string;`
+`constructor(
+		private constants: UserinterfaceconstantsService) {
+		this.refresh = this.constants.refresh;
+		this.fetchinfo = this.constants.fetchinfo;
+		this.displayinfo = this.constants.displayinfo;
+		this.changeinfo = this.constants.changeinfo;
+		this.saveinfo = this.constants.saveinfo;
+}`
+
+
+
+## Refresh
