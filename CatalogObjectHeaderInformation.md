@@ -38,7 +38,8 @@ In the xxx component, the constants representing the button headings are stored:
    fetchinfo = 'Fetch Information';
    displayinfo = 'Display Information';
    changeinfo = 'Change Information';
-   saveinfo = 'Save Information';`
+   saveinfo = 'Save Information';
+`
 
 In the catalog object code the `UserinterfaceconstantsService` component service is used to define the constants:
 
