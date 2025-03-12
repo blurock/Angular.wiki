@@ -6,9 +6,10 @@ The top steps of reading in a data set are the following:
 1. [UploadfileinformationComponent](UploadfileinformationComponent)
 2. [ViewcatalogandsavetolocalfileComponent](ViewcatalogandsavetolocalfileComponent)
 
+Techniques:
+1. [ToggleViewTechnique](ToggleViewTechnique): This is the technique used to view or not view a section of output.
 
-
-Import Classes:
+Important Classes:
 1. [DatasetSpecification](DatasetSpecification): This is how the dataset is referenced (`SpecificationForDataset` ontology object)
 2. [DatasetrepositoryfileComponent](DatasetrepositoryfileComponent) The activity info: `ActivityRepositoryInitialReadInfo`
 3. [Maintainer](Maintainer) The maintainer is considered the current user of the system, it is the UID code set by the login. The maintainer cannot be inputted by the user
