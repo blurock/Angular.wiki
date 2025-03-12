@@ -13,7 +13,7 @@ Typical use
 		const catalog: Record<string, any> = {};
 		this.person.getData(catalog);
 		this.display.openDialog(catalog,this.accountfilename,this.displayaccount);
-	}'
+	}`
 
 
 # As a Dialog
