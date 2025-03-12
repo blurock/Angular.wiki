@@ -1,7 +1,7 @@
 Html Code:
 ```
 <div class="title">
-    {{cataloginfotitle}} 
+    {{title}} 
      <mat-icon (click)="toggleShow()" style="cursor: pointer;">
               {{ showobject ? 'visibility' : 'visibility_off' }}
     </mat-icon>
@@ -13,8 +13,10 @@ Html Code:
 Code
 
 ```
+title: string;
 showobject: boolean = true;
-	toggleShow(): void {
+
+toggleShow(): void {
 		this.showobject = !this.showobject;
 	}
 ```
