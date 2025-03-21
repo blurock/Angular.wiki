@@ -9,6 +9,7 @@ The top steps of reading in a data set are the following:
 Techniques:
 1. [ToggleViewTechnique](ToggleViewTechnique): This is the technique used to view or not view a section of output.
 2. [Find Transaction](FindTransaction): The techniques and method to find a transaction
+3. [MenuFromOntology](MenuFromOntology): The technique to create a menu from the ontology.
 
 Important Classes:
 1. [DatasetSpecification](DatasetSpecification): This is how the dataset is referenced (`SpecificationForDataset` ontology object)
