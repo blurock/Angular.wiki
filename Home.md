@@ -8,6 +8,8 @@ The top steps of reading in a data set are the following:
 
 Events:
 1. [ChemConnectDatabaseUniqueGenericLabelSetEvent](ChemConnectDatabaseUniqueGenericLabelSetEvent): Event to generate and manipulate the ChemConnectDatabaseUniqueGenericLabelSet which keeps a list of the `UniqueGenericLabelSpecification` for the dataset. 
+
+
 Techniques:
 1. [ToggleViewTechnique](ToggleViewTechnique): This is the technique used to view or not view a section of output.
 2. [Find Transaction](FindTransaction): The techniques and method to find a transaction
