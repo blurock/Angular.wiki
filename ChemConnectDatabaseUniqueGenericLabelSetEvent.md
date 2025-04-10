@@ -1,0 +1,6 @@
+These transaction events generate and manipulate the `ChemConnectDatabaseUniqueGenericLabelSet` catalog object which keeps a list of `UniqueGenericLabelSpecification` for each catalog object type. The transaction events are:
+1. `GenerateChemConnectDatabaseUniqueGenericLabelSetEvent`: This is used to generate the `ChemConnectDatabaseUniqueGenericLabelSet`. The list is empty at first.
+2. `ModifyChemConnectDatabaseUniqueGenericLabelSetEvent`: This is used to add (or remove) a particulate `UniqueGenericLabelSpecification` from the list. 
+
+When a new dataset is created, using a subclass of the `TransactionInterpretTextBlock`, it is checked whether the ChemConnectDatabaseUniqueGenericLabelSet exists for that dataset. If no, then the transaction `GenerateChemConnectDatabaseUniqueGenericLabelSetEvent` is called. The prerequisite for this event is a subclass of `TransactionInterpretTextBlock`. 
+If the `ChemConnectDatabaseUniqueGenericLabelSet` does indeed exist, or after the `ChemConnectDatabaseUniqueGenericLabelSet` is generated, the `ModifyChemConnectDatabaseUniqueGenericLabelSetEvent` is called to add the new `UniqueGenericLabelSpecification`
