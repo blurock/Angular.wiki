@@ -15,7 +15,8 @@ Techniques:
 2. [Find Transaction](FindTransaction): The techniques and method to find a transaction
 3. [MenuFromOntology](MenuFromOntology): The technique to create a menu from the ontology.
 4. [ManagedatasettransactioneventobjectComponent](ManagedatasettransactioneventobjectComponent) Manage Dataset Transaction Event Object 
-5. [RDFs using NEO4J and Ontologies](RDFs using NEO4J and Ontologies)
+5. [RDFs](RDFs) RDF definitions using the ontology and Neo4J
+
 Component
 
 Important Classes:
