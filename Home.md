@@ -14,7 +14,9 @@ Techniques:
 1. [ToggleViewTechnique](ToggleViewTechnique): This is the technique used to view or not view a section of output.
 2. [Find Transaction](FindTransaction): The techniques and method to find a transaction
 3. [MenuFromOntology](MenuFromOntology): The technique to create a menu from the ontology.
-4. [ManagedatasettransactioneventobjectComponent](ManagedatasettransactioneventobjectComponent) Manage Dataset Transaction Event Object Component
+4. [ManagedatasettransactioneventobjectComponent](ManagedatasettransactioneventobjectComponent) Manage Dataset Transaction Event Object 
+5. [RDFs using NEO4J and Ontologies](RDFs using NEO4J and Ontologies)
+Component
 
 Important Classes:
 1. [DatasetSpecification](DatasetSpecification): This is how the dataset is referenced (`SpecificationForDataset` ontology object)
