@@ -1,1 +1,1 @@
-1. [RDFDeletionModification][RDFDeletionModification]: RDFs are derived and hence dependent on catalog objects. If the catalog object is modified or deleted, then this must be reflected in the generated RDF.
+1. [RDFDeletionModification](RDFDeletionModification): RDFs are derived and hence dependent on catalog objects. If the catalog object is modified or deleted, then this must be reflected in the generated RDF.
