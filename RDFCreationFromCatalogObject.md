@@ -7,7 +7,7 @@ In the `TransactionProcess` class, the procedure `processFromTransaction` calls 
 The important classes involved in the generation procedure are:
 * `esblurock.info.neo4j.rdf.CreateRDFs`: This is the top level to create and run the Cypher CREATE commands
 * `esblurock.info.neo4j.rdf.JsonToCypherUtilities`: This parses the catalog object and generates the CREATE commands
-* info.esblurock.reaction.core.ontology.base.rdfs.FindRDFInClass: This is the working routine that uses the ontology information to create the RDF CREATE command, to determine which properties are needed and to parse the catalog object for the properties.
+* `info.esblurock.reaction.core.ontology.base.rdfs.FindRDFInClass`: This is the working routine that uses the ontology information to create the RDF CREATE command, to determine which properties are needed and to parse the catalog object for the properties.
 
 Important structure classes holding the essential information:
 * `esblurock.info.neo4j.rdfMapOfQueryAndProperties`: Maps a relation to the Cypher command and the sets of property-value pairs.
