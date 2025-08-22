@@ -11,6 +11,8 @@ There properties are used in basically three situations:
 
 When the entire transaction is to be deleted, then all the RDFs created by that transaction should be deleted. This is easily accomplished by deleting all RDFs with the corresponding TransactionID. 
 
+
+
 ## Delete Catalog Object
 
 When just one catalog object is deleted, then only those RDFs with the corresponding Catalog ID are deleted.
