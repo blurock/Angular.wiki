@@ -16,6 +16,7 @@ Techniques:
 3. [MenuFromOntology](MenuFromOntology): The technique to create a menu from the ontology.
 4. [ManagedatasettransactioneventobjectComponent](ManagedatasettransactioneventobjectComponent) Manage Dataset Transaction Event Object 
 5. [RDFs](RDFs) RDF definitions using the ontology and Neo4J
+6. [Read in Standard Dataset](ReadInStandardDataset): Read in the standard datasets: read, parse, interpret
 
 Component
 
