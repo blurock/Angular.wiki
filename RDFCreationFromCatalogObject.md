@@ -24,7 +24,31 @@ If the response is false, then a line is appended to the document which signifie
 
 ## createRDFFromCatalogObject in CreateRDFs class
 
-There are two procedures named `createRDFFromCatalogObject`. The first is a wrapper that generates a new document. The second has the catalog object and the document to be appended to as input. 
+There are two procedures named `createRDFFromCatalogObject`. The first is a wrapper that generates a new document. The second has the catalog object and the document to be appended to as input. The output to this procedure is a response with the corresponding document and the array object that is returned is the list of RDF classes that were produced. The procedure itself runs all the CREATE commands to create the RDFs.
+
+The first task of the procedure is to create the `MapOfQueryAndProperties` where the property of the map is the relation name and the value of the map is the Cypher CREATE command template and the list of sets of property-value pairs that are derived from the catalog object. Neo4J recommends using a template command rather than substituting the property values directly into the CREATE command. In addition, for a given CREATE command, there could be multiple sets of propery-value pairs (for example if the property is within a list).
+
+The procedure creates a Cypher session transaction and then loops through all the relations, i.e. the keys of the `MapOfQueryAndProperties` object. For each relation, then the sets of property-value pairs are looped over. For each property-value set, the Cypher command is run with the Cypher template.
+
+## JsonToCypherUtilities
+
+The purpose of `JsonToCypherUtilities` (procedure is to `createSimpleRelation`) is to create from a given catalog object a `MapOfQueryAndProperties` structure. The `MapOfQueryAndProperties` structure is a map where the property is the RDF ontology class name and the property is a `QueryAndProperties` class which has the Neo4J Cypher CREATE template and a list of set of property substitutions derived from the catalog object. 
+
+In this procedure, the first step is, within `FindRDFInClass` class, to derive from the catalog object  a list of RDFInformation objects. This is done by first determining the ontology type of the catalog object, determine which RDFs should be created (from the `skos:mappingRelation` within the ontology definition) and then extract the properties needed from the catalog object instance. The RDFInformation objects in the list each correspond to a set of property-value pairs and a corresponding relation (predicate). Note that some catalog objects can produce several property-value sets for a given relation. This happens when the property is with a array within the catalog object (`some` is the ontology definition).
+
+It is the next task of `JsonToCypherUtilities` is to collect together for each relation (predicate) the property-values for that relation. This is the map `MapOfQueryAndProperties`. The property of the map is the relation and the object is a `QueryAndProperties` object which has the relation, the Neo4J Cypher template and the list of sets of property-value pairs.
+
+
+## MapOfQueryAndProperties
+
+For each relation (predicate) there is `QueryAndProperties` structure which contains the actual Neo4J Cypher CREATE statement template string and a list of sets of property-value pairs derived from the catalog object. The template has variables names for the properties (with a dollar sign prefix) and those correspond to the property in the property value pairs.
+
+## QueryAndProperties
+
+In Neo4J an efficient query is a template with properties left to be filled in. The `QueryAndProperties` class holds
+* predicate: The name of the relation (this is the same as the property used in the `MapOfQueryAndProperties` map.
+* query: This is the Cypher CREATE command for this relation
+* properties: This is a list of maps where each map is a set of property-value pairs. A property is mapped to a value derived from the catalog object.
 
 ## RDFInformation
 This is the information that is extracted from the Ontology classes which are subclasses of `RDFMappingDefinition`.
@@ -44,16 +68,7 @@ This contains a list of RDFInformation objects with the values of the catalog ob
 The `ListOfRDFInformation` can have multiple entries for the same relation (predicate). It is only in the `QueryAndProperties` that a given relation (predicate) has a list of property-value sets.
 
 
-## QueryAndProperties
 
-In Neo4J an efficient query is a template with properties left to be filled in. The `QueryAndProperties` class holds
-* predicate: 
-* query
-* properties: This is a list of maps where each map is a set of property-value pairs.
-
-
-
-## MapOfQueryAndProperties
 
 
 
