@@ -4,6 +4,8 @@ This gives some software technical details, for example which JAVA classes and r
 
 In the `TransactionProcess` class, the procedure `processFromTransaction` calls the code that performs the transaction. If successful, a `JsonArray` of catalog objects is created. This array is used in the call `createRDFFromObjectArray` in the class `CreateRDFs`.
 
+The general flow is `RDFQuestions.GeneralRDFQuery` -> `RDFQuestionsUtilities.RDFGeneralQuery` -> In `GeneralRDFQueryDefinition` call `searchWithProperties` -> `queryTemplate` -> `queryTemplate` -> loop through results: `extractResult`
+
 The important classes involved in the generation procedure are:
 * `esblurock.info.neo4j.rdf.CreateRDFs`: This is the top level to create and run the Cypher CREATE commands
 * `esblurock.info.neo4j.rdf.JsonToCypherUtilities`: This parses the catalog object and generates the CREATE commands
