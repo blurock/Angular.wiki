@@ -2,7 +2,7 @@
 
 This gives some software technical details, for example which JAVA classes and routine are used, in the generation of RDFs from catalog objects.
 
-In the `TransactionProcess` class, the procedure `processFromTransaction` calls the code that performs the transaction. If successful, a `JsonArray` of catalog objects is created. This array is used in the call `createRDFFromObjectArray`.
+In the `TransactionProcess` class, the procedure `processFromTransaction` calls the code that performs the transaction. If successful, a `JsonArray` of catalog objects is created. This array is used in the call `createRDFFromObjectArray` in the class `CreateRDFs`.
 
 The important classes involved in the generation procedure are:
 * `esblurock.info.neo4j.rdf.CreateRDFs`: This is the top level to create and run the Cypher CREATE commands
@@ -77,7 +77,14 @@ This contains a list of RDFInformation objects with the values of the catalog ob
 
 The `ListOfRDFInformation` can have multiple entries for the same relation (predicate). It is only in the `QueryAndProperties` that a given relation (predicate) has a list of property-value sets.
 
+`extractResult(Result result, LisOfRDFDefinitions results, Element tbodyElement)`
 
+Loop through all the properties of the result:
+1. Get the `RDFPropertyDefinition` from the `LisOfRDFDefinitions` results.
+2. Using the `altlabel` to get the result
+3. Define `RDFpropertyDefinitionWithValue` with the class and value of the result property.
+4. Add the result property to the array of property values
+5. Add to the `ListOfRDFpropertyDefinitionWithValue`
 
 
 
