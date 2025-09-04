@@ -26,3 +26,8 @@ Important Classes:
 2. [DatasetrepositoryfileComponent](DatasetrepositoryfileComponent) The activity info: `ActivityRepositoryInitialReadInfo`
 3. [Maintainer](Maintainer) The maintainer is considered the current user of the system, it is the UID code set by the login. The maintainer cannot be inputted by the user
 4. [ManagedatasetrepositoryfilestagingComponent](ManagedatasetrepositoryfilestagingComponent) Setting up reading to the repository
+
+# Topic References and Related Publications
+
+[Model Driven Development](ModelDrivenDevelopment) 
+
