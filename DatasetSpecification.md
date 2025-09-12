@@ -2,9 +2,11 @@
 
 The initial form of the data is the dataset. There is a corresponding dataset object type for every database object type. A database set is made up of a set of dataset sets.
 
+The DatasetSpecification is not an ontology object (earlier it was), but the information within the specification is at the top level of the catalog object.
+
 ## SpecificationfordatasetComponent
 Location: `app/catalogobjects/specificationfordataset`
-Ontology object: `SpecificationForDataset`
+
 
 The maintainer is derived from the system.
 
