@@ -31,6 +31,19 @@ imports: [
 	MatMenuModule,
 	MenuItemComponent]
 ```
+The menu is set up with `NavItem[]`, for example:
+`transactionsitems: NavItem[];`
+```
+					const children: NavItem[] = [];
+					const celement: NavItem = {
+						displayName: alabel,
+						disabled: false,
+						value: type,
+						children: children
+					};
+
+```
+
 The `MenuItemComponent` is the one which creates the menu. The others are for the choices. A typical template code example looks like the following:
 
 ```
