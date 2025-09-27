@@ -68,6 +68,11 @@ setSelection($event: any): void {
 		this.idForm.get('TransactionEventType')!.setValue($event);
 	}
 ```
-	
+For automatically setting up a menu based on an ontology class, the `MenutreeserviceService` in (`app/services`)
 
+```
+       subchoices(anno: any, classification: any, navitemarray: NavItem[]): void
+```
+where `classification` is a component under the ontology class `Classification` where in the annotations is an element defined from `rdfs:isDefinedby` which points the top of a hierarchy of classes. The menu is created by the hierarchy of these ontology subclasses. The `anno` is the annotations which comes from the catalog object which has the original component. In the example above, the compoent class is `TransactionEventType` and in the annotations there is:
+`rdfs:isDefinedby: TransactionEvent`. The menu is created by the ontology classes under `TransactionEvent`.
  
