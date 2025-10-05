@@ -18,6 +18,8 @@ Techniques:
 5. [RDFs](RDFs) RDF definitions using the ontology and Neo4J
 6. [Read in Standard Dataset](ReadInStandardDataset): Read in the standard datasets: read, parse, interpret
 7. [General RDF Query](GeneralRDFQuery) A general RDF query mechanism by specifying the RDF class and a set of properties.
+8. [RunserviceprocessService](RunserviceprocessService) This is the angular service to run a ChemConnect background service.
+
 
 Component
 
