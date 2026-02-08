@@ -20,6 +20,7 @@ Techniques:
 7. [General RDF Query](GeneralRDFQuery) A general RDF query mechanism by specifying the RDF class and a set of properties.
 8. [RunserviceprocessService](RunserviceprocessService) This is the angular service to run a ChemConnect background service.
 9. [FirestoreEmulator](FirestoreEmulator) This is the setup used for firestore emulator (especially the exports and commands)
+10. [Authorization Token A tTerminal][AuthorizationTokenAtTerminal] This is just the set of commands to run a curl job with authorization
 
 
 Component
