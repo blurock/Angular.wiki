@@ -21,7 +21,7 @@ Techniques:
 8. [RunserviceprocessService](RunserviceprocessService) This is the angular service to run a ChemConnect background service.
 9. [FirestoreEmulator](FirestoreEmulator) This is the setup used for firestore emulator (especially the exports and commands)
 10. [Authorization Token at Terminal](AuthorizationTokenAtTerminal) This is just the set of commands to run a curl job with authorization
-
+11. [Notes about google functions](NotesAboutGoogleFunctions) These are some notes about configuring and using google functions (with typescript)
 
 Component
 
